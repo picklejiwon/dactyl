@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    닥틸 접근성 서비스 설정.
+    · canTakeScreenshot / canPerformGestures: takeScreenshot() + dispatchGesture() (API 30+)
+    · flagRetrieveInteractiveWindows: 현재 창의 노드 트리(getRootInActiveWindow) 읽기
+    · flagIncludeNotImportantViews / flagReportViewIds: 중요하지 않은 뷰와 리소스 ID까지 압축 목록에 포함
+    · isAccessibilityTool 은 일부러 선언하지 않는다 (Android 14+ accessibilityDataSensitive 뷰는 건드리지 않음)
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRetrieveInteractiveWindows|flagIncludeNotImportantViews|flagReportViewIds"
+    android:canPerformGestures="true"
+    android:canRetrieveWindowContent="true"
+    android:canTakeScreenshot="true"
+    android:description="@string/accessibility_description"
+    android:notificationTimeout="100"
+    android:settingsActivity="com.danmuji.dactyl.MainActivity"
+    android:summary="@string/accessibility_summary" />

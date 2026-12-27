@@ -1,0 +1,79 @@
+plugins {
+    id 'com.android.application'
+}
+
+// ---------------------------------------------------------------- 고정 서명 키
+// 인앱 업데이트는 기존 앱 위에 덮어쓰기 설치되므로 새 APK의 서명이 항상 같아야 한다.
+// signing/keystore.properties(gitignore 대상, 저장소에 커밋하지 않음)가 있으면 그 키로 서명하고,
+// 없으면(예: 키 없이 클론한 환경) 기본 debug 서명으로 빌드한다.
+//  - storeFile 경로는 프로젝트 루트(projects/dactyl) 기준 상대 경로.
+def dactylKeystorePropsFile = rootProject.file('signing/keystore.properties')
+def dactylKeystoreProps = new Properties()
+def hasDactylFixedKeystore = dactylKeystorePropsFile.isFile()
+if (hasDactylFixedKeystore) {
+    dactylKeystorePropsFile.withInputStream { dactylKeystoreProps.load(it) }
+}
+
+android { 
+    namespace 'com.danmuji.dactyl'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.danmuji.dactyl'
+        minSdk 30
+        targetSdk 34
+        // v0.1.0(versionCode 1) → v0.1.1(versionCode 2) — 인앱 업데이트(version.json)의 versionCode 비교 기준
+        versionCode 2
+        versionName '0.1.1'
+    }
+
+    buildFeatures {
+        // BuildConfig.VERSION_NAME / VERSION_CODE — 앱 화면 표시와 인앱 업데이트 비교에 사용
+        buildConfig true
+    }
+
+    signingConfigs {
+        if (hasDactylFixedKeystore) {
+            dactyl {
+                storeFile rootProject.file(dactylKeystoreProps.getProperty('storeFile', 'signing/dactyl.keystore'))
+                storePassword dactylKeystoreProps.getProperty('storePassword')
+                keyAlias dactylKeystoreProps.getProperty('keyAlias')
+                keyPassword dactylKeystoreProps.getProperty('keyPassword')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            // 고정 키가 있으면 debug 빌드도 그 키로 서명한다(인앱 업데이트의 덮어쓰기 설치용).
+            if (hasDactylFixedKeystore) signingConfig signingConfigs.dactyl
+        }
+        release {
+            if (hasDactylFixedKeystore) signingConfig signingConfigs.dactyl
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        // 하드코딩 문구 등은 경고로만 두고, 에러 0을 목표로 한다. (lintDebug)
+        abortOnError true
+        checkReleaseBuilds false
+    }
+}
+
+// 외부 라이브러리 의존성 없음 — Android 표준 API(Java)만 사용합니다.
+// (단위 테스트용 JUnit만 testImplementation으로 추가 — APK에는 포함되지 않는다)
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// 소스의 한글 문자열이 깨지지 않도록 UTF-8로 컴파일합니다.
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

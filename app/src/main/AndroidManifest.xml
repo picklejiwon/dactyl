@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 선택한 AI 모델(Gemini / OpenAI) REST 호출과 인앱 업데이트 확인 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 인앱 업데이트: 앱 안에서 내려받은 APK를 시스템 설치 화면으로 바로 설치 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- open_app(패키지 실행)을 위해 런처 앱 목록을 볼 수 있어야 한다 (Android 11+ 패키지 가시성) -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <!--
+        오버레이는 접근성 서비스가 그리는 TYPE_ACCESSIBILITY_OVERLAY를 사용하므로
+        SYSTEM_ALERT_WINDOW 권한을 선언하지 않는다.
+        음성 입력은 시스템 음성 인식기(RecognizerIntent)에 맡기므로 RECORD_AUDIO 권한도 필요 없다.
+        API 키·실행 로그가 백업으로 새지 않도록 allowBackup="false".
+    -->
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="false">
+
+        <!-- 메인 화면: 권한 배지 · 모델/키 · 명령 입력 · 프리셋 · 최근 로그 · 설정/업데이트 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize|stateHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 화면 읽기(접근성 트리 + takeScreenshot)와 제스처 실행을 담당하는 접근성 서비스 -->
+        <service
+            android:name=".service.DactylAccessibilityService"
+            android:exported="true"
+            android:label="@string/accessibility_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service" />
+        </service>
+
+        <!-- 인앱 업데이트: getCacheDir()/updates/dactyl-latest.apk를 content:// 읽기 전용으로 제공 -->
+        <provider
+            android:name=".update.ApkFileProvider"
+            android:authorities="${applicationId}.apkprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+
+</manifest>

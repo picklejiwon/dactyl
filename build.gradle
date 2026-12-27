@@ -1,0 +1,5 @@
+// 루트 빌드 스크립트 — Android Gradle Plugin 8.5.2 (Gradle 8.7 / JDK 17)
+// projects/boss-widget-demo와 같은 빌드 환경만 참고한 완전히 독립된 프로젝트입니다.
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}

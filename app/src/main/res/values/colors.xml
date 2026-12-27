@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_ground">#F4F6FB</color>
+    <color name="white">#FFFFFF</color>
+
+    <color name="text_primary">#0F172A</color>
+    <color name="text_quiet">#64748B</color>
+    <color name="text_faint">#94A3B8</color>
+
+    <color name="brand">#2563EB</color>
+    <color name="brand_dark">#1D4ED8</color>
+    <color name="brand_soft">#EFF6FF</color>
+    <color name="brand_stroke">#BFDBFE</color>
+
+    <color name="green">#15803D</color>
+    <color name="green_bg">#E7F7EE</color>
+    <color name="green_stroke">#86EFAC</color>
+
+    <color name="amber">#B45309</color>
+    <color name="amber_bg">#FEF3C7</color>
+    <color name="amber_stroke">#FCD34D</color>
+
+    <color name="red">#DC2626</color>
+    <color name="red_dark">#B91C1C</color>
+    <color name="red_bg">#FEE2E2</color>
+    <color name="red_stroke">#FCA5A5</color>
+
+    <color name="gray_bg">#F1F5F9</color>
+    <color name="stroke">#E2E8F0</color>
+    <color name="stroke_strong">#CBD5E1</color>
+    <color name="sky">#0EA5E9</color>
+
+    <color name="icon_bg">#2563EB</color>
+</resources>

@@ -1,0 +1,21 @@
+# Gradle / Android Studio
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+captures/
+*.apk
+*.aab
+.DS_Store
+Thumbs.db
+
+# 인앱 업데이트 배포 파일은 커밋한다 (updates/dactyl-latest.apk)
+!updates/dactyl-latest.apk
+
+# 고정 서명 키 — 비밀번호·키 파일은 절대 저장소에 커밋하지 않는다
+signing/
+*.keystore
+*.jks
+keystore.properties

@@ -1,0 +1,9 @@
+{
+  "versionCode": 2,
+  "versionName": "0.1.1",
+  "apkUrl": "https://raw.githubusercontent.com/picklejiwon/dactyl/main/updates/dactyl-latest.apk",
+  "notes": "• 업데이트 확인 버튼만 누르면 기본 주소(GitHub)에서 새 버전을 바로 확인해요.\n• 서명 키를 고정해 다음 업데이트부터 기존 앱 위에 덮어쓰기 설치가 돼요.\n• 업데이트 파일: picklejiwon/dactyl (updates/dactyl-latest.apk)",
+  "changelog": "• 업데이트 확인 버튼만 누르면 기본 주소(GitHub)에서 새 버전을 바로 확인해요.\n• 서명 키를 고정해 다음 업데이트부터 기존 앱 위에 덮어쓰기 설치가 돼요.\n• 업데이트 파일: picklejiwon/dactyl (updates/dactyl-latest.apk)",
+  "sha256": "c2863090583b5c3c44e84497e5a6056a7459517c4e07b018d09a32ced7e9f8bd",
+  "sizeBytes": 248874
+}
